@@ -12,7 +12,7 @@ end
 peripheral.find("modem", rednet.open)
 
 if not program_name then
-    print("Error, please provide program name and optinal file extension for non-lua files")
+    print("Error, please provide program name and optional file extension for non-lua files")
     print("Usage: update <programName>")
     return
 end
@@ -48,7 +48,7 @@ local function run_update(message)
     local file = fs.open(program_path, "w")
     file.write(data)
     file.close()
-    print("Sucessfully updated/installed "..program_name.. "!")
+    print("Successfully updated/installed "..program_name.. "!")
     print("Press Enter to Exit Program!")
     read()
     print()

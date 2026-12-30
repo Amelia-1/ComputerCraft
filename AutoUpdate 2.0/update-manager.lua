@@ -1,6 +1,6 @@
-UPDATE_PROTOCOL = "UPDATE_CLIENT"
-MANAGER_PROTOCOL = "UPDATE_MANAGER"
-INTERNAL_PROTOCOL = "UPDATE_INTERNAL"
+local UPDATE_PROTOCOL = "UPDATE_CLIENT"
+local MANAGER_PROTOCOL = "UPDATE_MANAGER"
+local INTERNAL_PROTOCOL = "UPDATE_INTERNAL"
 
 
 local server_IDs = {}
@@ -48,15 +48,18 @@ local function handle_update_protocol(clientID, program_request)
                 elseif not id and fails == 3 then
                     print("Timed out too much, server "..serverID.. " marked as offline")
                     server_IDs[serverID] = false
-                    break
+                    goto continue
                 end
                 rednet.send(clientID, serverID, UPDATE_PROTOCOL)
                 print("Returning to listening for requests")
-                break
+                return
             else
-                print("No Server Avaliable!")
+                print("Server ID "..serverID.. " unavailable, trying next Server!")
             end
+            ::continue::
         end
+        print("All Servers offline or busy, returning to listening")
+        return
     else
         print("File not found, blocking request")
         rednet.send(clientID, false, UPDATE_PROTOCOL)
