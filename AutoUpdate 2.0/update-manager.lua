@@ -23,7 +23,7 @@ local function handle_manager_protocol(id, message)
 
 end
 
-local function handle_update_protocol(id, message)
+local function handle_update_protocol(clientID, program_request)
     print("Received Update broadcast for program "..program_request.." from ID " ..clientID)
     local file_path = fs.combine(path, program_request)
     print(file_path)
