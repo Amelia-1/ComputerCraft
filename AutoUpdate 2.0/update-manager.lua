@@ -64,18 +64,10 @@ local function wait_for_broadcast()
     
 end
 
-local function wait_for_request()
-
-    local clientID, program_request = rednet.receive(UPDATE_PROTOCOL)
-
-    
-    
-end
-
 local function run_program()
     while true do
         print("Listening for broadcasts")
-        parallel.waitForAny(wait_for_server_broadcast, wait_for_request)
+        wait_for_broadcast()
     end
 end
 
