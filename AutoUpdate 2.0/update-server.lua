@@ -51,7 +51,7 @@ while true do
     local id, message = rednet.receive(INTERNAL_PROTOCOL)
     
     if id ~= managerID then
-        error("ERROR: RECEIVED INTERAL PROTOCOL FROM PROTENTIALLY MALICIOUS 3RD PARTY", 0)
+        error("ERROR: RECEIVED INTERAL PROTOCOL FROM PROTENTIALLY MALICIOUS 3RD PARTY, SERVER SHUTTING DOWN FOR SAFTEY. ID: " ..id, 0)
     end
     rednet.send(managerID, true, INTERNAL_PROTOCOL)
     clientID = message
