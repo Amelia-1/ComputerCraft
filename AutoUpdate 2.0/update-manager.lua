@@ -19,7 +19,7 @@ local function wait_for_server_broadcast()
         server_IDs[id] = true
         print("Server "..id.." open for requests")
     end
-    rednet.send(id, true, MANAGER_PROTOCOL)
+    rednet.send(id, "manager", MANAGER_PROTOCOL)
     
 end
 
@@ -27,9 +27,10 @@ local function wait_for_request()
 
     local clientID, program_request = rednet.receive(UPDATE_PROTOCOL)
 
-    print("Received Update broadcast for program "..message.." from ID " ..clientID)
+    print("Received Update broadcast for program "..program_request.." from ID " ..clientID)
     local file_path = fs.combine(path, program_request)
-    if fs.exist(file_path) then
+    print(file_path)
+    if fs.exists(file_path) then
         print("File was found. Handing of to Server")
         for serverID, status in pairs(server_IDs) do
             if status then

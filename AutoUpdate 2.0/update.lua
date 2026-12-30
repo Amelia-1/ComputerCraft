@@ -3,13 +3,15 @@ local UPDATE_PROTOCOL = "UPDATE_CLIENT"
 local args = {...}
 local program_name = args[1]
 
+peripheral.find("modem", rednet.open)
+
 if not program_name then
     print("Error, please provide program name")
     print("Usage: update <programName>")
     return
 end
 
-local program_path = program_name + ".lua"
+local program_path = program_name .. ".lua"
 
 print("Updating " ..program_name)
 print("Contacting Update Server")
@@ -27,7 +29,7 @@ local function run_update(message)
     print("Waiting for Update Data")
     local id, data = rednet.receive(UPDATE_PROTOCOL, 5)
     if not id then
-        error("Error: Update Servers are not responding, contact Amelia or try again later!")
+        error("Error: Update Servers are not responding, contact Amelia or try again later!", 0)
     end
     print("Data received, updating " ..program_name)
     local file = fs.open(program_path, "w")
@@ -36,6 +38,8 @@ local function run_update(message)
     print("Sucessfully updated/installed "..program_name.. "!")
     print("Press Enter to Exit Program!")
     read()
+    print()
+    term.clear()
 
 
 end
@@ -45,10 +49,10 @@ end
 local tries = 0
 
 while true do
-    rednet.broadcast(program_name, UPDATE_PROTOCOL)
+    rednet.broadcast(program_path, UPDATE_PROTOCOL)
     local id, message = rednet.receive(UPDATE_PROTOCOL, 5)
 
-    if not id and tries < 3 then
+    if id == nil and tries < 3 then
         print("Timed out! Trying again...")
         tries = tries + 1
     elseif tries == 3 then

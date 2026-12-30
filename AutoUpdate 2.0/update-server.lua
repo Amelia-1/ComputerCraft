@@ -11,7 +11,7 @@ print("Initializing...")
 peripheral.find("modem", rednet.open)
 local drive = peripheral.find("drive")
 local drive_path = drive and drive.getMountPath()
-connect_to_manager()
+
 
 
 local function connect_to_manager()
@@ -44,12 +44,14 @@ local function reset()
     
 end
 
+connect_to_manager()
+
 while true do
     print("Waiting for requests!")
     local id, message = rednet.receive(INTERNAL_PROTOCOL)
     
-    if id == managerID then
-        error("ERROR: RECEIVED INTERAL PROTOCOL FROM PROTENTIALLY MALICIOUS 3RD PARTY")
+    if id ~= managerID then
+        error("ERROR: RECEIVED INTERAL PROTOCOL FROM PROTENTIALLY MALICIOUS 3RD PARTY", 0)
     end
     rednet.send(managerID, true, INTERNAL_PROTOCOL)
     clientID = message
