@@ -26,7 +26,7 @@ end
 local function handle_update_protocol(clientID, program_request)
     print("Received Update broadcast for program "..program_request.." from ID " ..clientID)
     local file_path = fs.combine(path, program_request)
-    print(file_path)
+    print("Filepath: " ..file_path)
     if fs.exists(file_path) then
         print("File was found. Handing of to Server")
         for serverID, status in pairs(server_IDs) do
