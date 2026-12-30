@@ -71,7 +71,8 @@ while true do
         goto jump
     elseif id ~= clientID and count == 10 then
         print("Too many requests from 3rd party actor with id: "..id)
-        goto reset
+        reset()
+        goto continue
     end
     local file_path = fs.combine(drive_path, program_name)
     local file = fs.open(file_path, "r")
@@ -83,7 +84,7 @@ while true do
 
 
 
-    ::reset::
+    
     reset()
 end
 
