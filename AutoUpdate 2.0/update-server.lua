@@ -56,13 +56,16 @@ while true do
     rednet.send(managerID, true, INTERNAL_PROTOCOL)
     clientID = message
     print("Waiting for Client")
+    ::jump::
     local id, program_name = rednet.receive(UPDATE_PROTOCOL, 5)
     if not id then
         print("Request Timed Out, restarting")
         reset()
         goto continue
+    elseif id ~= clientID then
+        print("Received Message from wrong Client ID " ..id.. "retrying")
+        goto jump
     end
-
     local file_path = fs.combine(drive_path, program_name)
     local file = fs.open(file_path, "r")
     local data = file.readAll()
