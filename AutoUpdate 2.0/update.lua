@@ -3,15 +3,28 @@ local UPDATE_PROTOCOL = "UPDATE_CLIENT"
 local args = {...}
 local program_name = args[1]
 
+local function hasExtension(filename)
+    local ext = filename:match("%.([^%.]+)$")
+    return ext ~= nil, ext
+end
+
+
 peripheral.find("modem", rednet.open)
 
 if not program_name then
-    print("Error, please provide program name")
+    print("Error, please provide program name and optinal file extension for non-lua files")
     print("Usage: update <programName>")
     return
 end
 
-local program_path = program_name .. ".lua"
+local program_path = nil
+
+if not hasExtension(program_name) then
+    program_path = program_name .. ".lua"
+else
+    program_path = program_name
+end
+
 
 print("Updating " ..program_name)
 print("Contacting Update Server")

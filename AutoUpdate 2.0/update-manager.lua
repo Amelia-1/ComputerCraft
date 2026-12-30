@@ -43,6 +43,8 @@ local function handle_update_protocol(clientID, program_request)
                 rednet.send(clientID, serverID, UPDATE_PROTOCOL)
                 print("Returning to listening for requests")
                 break
+            else
+                print("No Server Avaliable!")
             end
         end
     else
