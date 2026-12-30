@@ -8,29 +8,6 @@ local drive = nil
 local path = nil
 local manager_ID = nil
 
-
-
-local function setup()
-    print("Initializing...")
-    peripheral.find("modem", rednet.open)
-    drive = peripheral.find("drive")
-    path = drive and drive.getMountPath()
-    manager_ID = os.getComputerID()
-    print("Initialization complete!")
-    print("Running manager")
-    run_program()
-end
-
-local function run_program()
-    while true do
-        print("Listening for broadcasts")
-        parallel.waitForAny(wait_for_server_broadcast, wait_for_request)
-    end
-end
-
-
-
-
 local function wait_for_server_broadcast()
     
     local id, message = rednet.receive(MANAGER_PROTOCOL)
@@ -74,6 +51,24 @@ local function wait_for_request()
         rednet.send(clientID, false, UPDATE_PROTOCOL)
     end
     
+end
+
+local function run_program()
+    while true do
+        print("Listening for broadcasts")
+        parallel.waitForAny(wait_for_server_broadcast, wait_for_request)
+    end
+end
+
+local function setup()
+    print("Initializing...")
+    peripheral.find("modem", rednet.open)
+    drive = peripheral.find("drive")
+    path = drive and drive.getMountPath()
+    manager_ID = os.getComputerID()
+    print("Initialization complete!")
+    print("Running manager")
+    run_program()
 end
 
 setup()
