@@ -34,10 +34,20 @@ local function handle_update_protocol(clientID, program_request)
                 server_IDs[serverID] = false
                 print("Handing of to Server ID " ..serverID)
                 print("Sending ServerID to Client " ..clientID)
+                local fails = 0
+                ::jump::
                 rednet.send(serverID, clientID, INTERNAL_PROTOCOL)
-                local id, message = rednet.receive(INTERNAL_PROTOCOL,5)
-                if not id then
-                    print("Timed out, server did not respond!")
+                
+                
+                local id, message = rednet.receive(INTERNAL_PROTOCOL,2)
+                if not id and fails < 3 then
+                    print("Timed out, server did not respond, retrying!")
+                    server_IDs[serverID] = true
+                    fails = fails + 1
+                    goto jump
+                elseif not id and fails == 3 then
+                    print("Timed out too much, server "..serverID.. " marked as offline")
+                    server_IDs[serverID] = false
                     break
                 end
                 rednet.send(clientID, serverID, UPDATE_PROTOCOL)

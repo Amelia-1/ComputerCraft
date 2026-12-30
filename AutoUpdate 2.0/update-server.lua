@@ -48,23 +48,31 @@ connect_to_manager()
 
 while true do
     print("Waiting for requests!")
+    ::retry::
     local id, message = rednet.receive(INTERNAL_PROTOCOL)
     
     if id ~= managerID then
-        error("ERROR: RECEIVED INTERNAL PROTOCOL FROM PROTENTIALLY MALICIOUS 3RD PARTY, SERVER SHUTTING DOWN FOR SAFTEY. ID: " ..id, 0)
+        print("ERROR: RECEIVED INTERNAL PROTOCOL FROM PROTENTIALLY MALICIOUS 3RD PARTY. ID: " ..id, 0)
+        goto retry
     end
     rednet.send(managerID, true, INTERNAL_PROTOCOL)
     clientID = message
     print("Waiting for Client")
+    local count = 0
     ::jump::
+    
     local id, program_name = rednet.receive(UPDATE_PROTOCOL, 5)
     if not id then
         print("Request Timed Out, restarting")
         reset()
         goto continue
-    elseif id ~= clientID then
+    elseif id ~= clientID and count < 10 then
+        count = count + 1
         print("Received Message from wrong Client ID " ..id.. "retrying")
         goto jump
+    elseif id ~= clientID and count == 10 then
+        print("Too many requests from 3rd party actor with id: "..id)
+        goto continue
     end
     local file_path = fs.combine(drive_path, program_name)
     local file = fs.open(file_path, "r")
@@ -72,10 +80,11 @@ while true do
     rednet.send(clientID, data, UPDATE_PROTOCOL)
     file.close()
     print("file transfered, restarting")
-    reset()
+    
 
 
 
     ::continue::
+    reset()
 end
 
