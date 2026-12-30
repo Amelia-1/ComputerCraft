@@ -2,5 +2,8 @@
     "Lua.diagnostics.disable": [
         "unused-function",
         "undefined-global",
+        "undefined-field",
+        "unreachable-code",
+        "unused-local"
     ]
 }
