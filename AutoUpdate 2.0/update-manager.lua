@@ -41,10 +41,11 @@ local function wait_for_request()
                 local id, message = rednet.receive(INTERNAL_PROTOCOL,5)
                 if not id then
                     print("Timed out, server did not respond!")
-                    return
+                    break
                 end
                 rednet.send(clientID, serverID, UPDATE_PROTOCOL)
                 print("Returning to listening for requests")
+                break
             end
         end
     else
