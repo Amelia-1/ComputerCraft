@@ -8,10 +8,10 @@ local drive = nil
 local path = nil
 local manager_ID = nil
 
-local function wait_for_server_broadcast()
-    
-    local id, message = rednet.receive(MANAGER_PROTOCOL)
+local function handle_manager_protocol(id, message)
+
     print("Server broadcast received from Server with ID " .. id)
+
     if message == "connect" then
         server_IDs[id] = true
         print("Server ID " ..id.. " initialized!")
@@ -20,13 +20,10 @@ local function wait_for_server_broadcast()
         print("Server "..id.." open for requests")
     end
     rednet.send(id, "manager", MANAGER_PROTOCOL)
-    
+
 end
 
-local function wait_for_request()
-
-    local clientID, program_request = rednet.receive(UPDATE_PROTOCOL)
-
+local function handle_update_protocol(id, message)
     print("Received Update broadcast for program "..program_request.." from ID " ..clientID)
     local file_path = fs.combine(path, program_request)
     print(file_path)
@@ -52,6 +49,26 @@ local function wait_for_request()
         print("File not found, blocking request")
         rednet.send(clientID, false, UPDATE_PROTOCOL)
     end
+
+end
+local function wait_for_broadcast()
+    
+    local id, message, protocol = rednet.receive()
+    if protocol == MANAGER_PROTOCOL then
+        handle_manager_protocol(id, message)
+    elseif protocol == UPDATE_PROTOCOL then
+        handle_update_protocol(id, message)
+    end
+
+    
+    
+end
+
+local function wait_for_request()
+
+    local clientID, program_request = rednet.receive(UPDATE_PROTOCOL)
+
+    
     
 end
 
