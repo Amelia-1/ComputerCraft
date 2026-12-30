@@ -64,7 +64,8 @@ while true do
     local id, program_name = rednet.receive(UPDATE_PROTOCOL, 5)
     if not id then
         print("Request Timed Out, restarting")
-        goto reset
+        reset()
+        goto continue
     elseif id ~= clientID and count < 10 then
         count = count + 1
         print("Received Message from wrong Client ID " ..id.. "retrying")
